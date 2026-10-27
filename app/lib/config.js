@@ -31,7 +31,7 @@ export const siteConfig = {
     {
       slug: "home-1",
       name: "AAAPendo AFH - Home One",
-      street: "32335 29th Avenue SW",
+      street: "32750 32nd Avenue Sw",
       city: "Federal Way",
       region: "WA",
       postalCode: "98023",
@@ -51,7 +51,7 @@ export const siteConfig = {
     name: "AAAPendo AFH",
     tagline: "Providing compassionate, personalized care...",
     // logo: "/victory_afh.avif",
-    address1: "32335 29th Avenue Sw, Federal Way, WA 98023, USA",
+    address1: "32750 32nd Avenue Sw, Federal Way, WA 98023, USA",
     address2: "3232 Sw 326th St Federal Way, WA 98023, USA",
   },
   provider: {
