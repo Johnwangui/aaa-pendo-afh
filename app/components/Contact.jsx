@@ -15,7 +15,9 @@ export default function Contact() {
     lastName: '',
     phone: '',
     email: '',
+    home: '',
     message: '',
+    website: '',
   });
 
   const handleChange = (e) => {
@@ -30,36 +32,42 @@ export default function Contact() {
     setSuccess(false);
 
     const payload = {
+      site: 'pendo', // must match the key in sites.js
       first_name: formData.firstName,
       last_name: formData.lastName,
       email: formData.email,
       phone_number: formData.phone,
-      message: formData.message,
+      message: formData.home
+        ? `Home of interest: ${formData.home}\n\n${formData.message}`
+        : formData.message,
+      website: formData.website,
     };
-
+  
     try {
-      const response = await fetch('https://caredaraja.com/api/sendemail', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
+      const response = await fetch(
+        process.env.NEXT_PUBLIC_FORMS_URL || 'https://forms.caredaraja.com/api/contact',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }
+      );
+  
       if (response.ok) {
         setSuccess(true);
-
         setFormData({
           firstName: '',
           lastName: '',
           phone: '',
           email: '',
+          home: '',
           message: '',
+          website: '',
         });
-
-        setTimeout(() => {
-          setSuccess(false);
-        }, 1000);
+        setTimeout(() => setSuccess(false), 5000);
       } else {
-        alert('Failed to send message');
+        const data = await response.json().catch(() => null);
+        alert(data?.message || 'Failed to send message');
       }
     } catch (error) {
       console.error('Error sending message:', error);
@@ -143,6 +151,7 @@ export default function Contact() {
         {/* RIGHT SIDE - FORM */}
         <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
           <form onSubmit={handleSubmit} className="space-y-6 bg-white sm:p-3">
+          <input type="text" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}/>
             <div className="grid md:grid-cols-2 gap-6">
               <input suppressHydrationWarning type="text" name="firstName" placeholder="First Name *" value={formData.firstName} onChange={handleChange} required className="input" />
 
