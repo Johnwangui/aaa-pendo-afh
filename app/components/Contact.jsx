@@ -84,7 +84,7 @@ export default function Contact() {
         <div className="space-y-8">
           <h2 className="text-4xl text-gray-900 font-bold">Get in Touch</h2>
 
-          <p className="text-gray-600">    We'd love to help you find the right care for your loved one.
+          <p className="text-gray-600">    We&apos;d love to help you find the right care for your loved one.
                  Contact us to learn more about our homes, services, or
                  schedule a personal tour. </p>
 
@@ -155,11 +155,11 @@ export default function Contact() {
             <div className="grid md:grid-cols-2 gap-6">
               <input suppressHydrationWarning type="text" name="firstName" placeholder="First Name *" value={formData.firstName} onChange={handleChange} required className="input" />
 
-              <input suppressHydrationWarning type="text" name="lastName" placeholder="Last Name *" value={formData.lastName} onChange={handleChange} className="input" />
+              <input suppressHydrationWarning type="text" name="lastName" placeholder="Last Name" value={formData.lastName} onChange={handleChange} className="input" />
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <input suppressHydrationWarning type="tel" name="phone" placeholder="Phone Number *" value={formData.phone} onChange={handleChange} className="input" />
+              <input suppressHydrationWarning type="tel" name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} className="input" />
 
               <input suppressHydrationWarning type="email" name="email" placeholder="Email Address *" value={formData.email} onChange={handleChange} required className="input" />
             </div>
